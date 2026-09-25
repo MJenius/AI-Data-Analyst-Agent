@@ -148,6 +148,16 @@ class AIDataAnalystSliceTests(unittest.TestCase):
         self.assertIn("category", result["rows"][0])
         self.assertGreater(result["rows"][0]["revenue"], 0)
 
+    def test_review_id_is_not_assumed_unique(self):
+        connection = sqlite3.connect(self.db_path)
+        try:
+            row_count, unique_ids = connection.execute(
+                "SELECT COUNT(*), COUNT(DISTINCT review_id) FROM order_reviews"
+            ).fetchone()
+        finally:
+            connection.close()
+        self.assertGreater(row_count, unique_ids)
+
     def test_sql_tool_blocks_destructive_queries(self):
         tool = SQLTool(database_url=f"sqlite:///{self.db_path}")
 

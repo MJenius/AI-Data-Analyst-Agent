@@ -1,6 +1,6 @@
 # Phase 10: Scientific Ablation Study & Comparison Report
 
-**Generated:** 2026-08-18T12:17:41.649859Z  
+**Generated:** 2026-09-25T16:51:26.182104+05:30
 **Dataset:** Frozen 100-Query Benchmark (`tests/evaluation/benchmark_dataset_100.json`)  
 **Database:** Brazilian E-Commerce Dataset (`data/analytics.db`)  
 
@@ -22,19 +22,21 @@ This 4-way ablation isolates the scientific contributions of each architectural 
 ## 2. Scientific Impact Analysis
 
 ### A. The Planner Dilemma without Verification (Config B vs Config A)
-- **Planner Equiv Delta:** `-4.0%` (19.0% → 15.0%)
-- **SQL Execution Delta:** `-65.0%` (99.0% → 34.0%)
-- **Insight:** When the LLM Planner attempts multi-table joins, complex CTEs, and composite metrics without verification, execution success drops precipitously to 34.0% due to join fan-outs, missing GROUP BY keys, and dialect incompatibilities.
+- **Planner Equiv Delta:** `-4.0 pp` (19.0% → 15.0%)
+- **SQL Execution Delta:** `-65.0 pp` (99.0% → 34.0%)
+- **Observation:** The unverified planner configuration has lower execution success and result equivalence than the RAG-only configuration in this 100-query run.
 
 ### B. The Power of the SQL Semantic Verifier (Config C vs Config B)
-- **Verifier Equiv Gain:** `+11.0%` (15.0% → 26.0%)
-- **SQL Execution Gain:** `+31.0%` (34.0% → 65.0%)
-- **Exact Match Doubling:** `7.0% → 13.0%`
-- **Insight:** Activating `SQLSemanticVerifier` with automatic grain repair, CTE syntactic recovery, and canonical metric source enforcement rescues the planner's queries, yielding the highest verified equivalent match rate of **26.0%**.
+- **Verifier Equiv Gain:** `+11.0 pp` (15.0% → 26.0%)
+- **SQL Execution Gain:** `+31.0 pp` (34.0% → 65.0%)
+- **Exact Match Change:** `+6.0 pp` (7.0% → 13.0%)
+- **Relative Equivalence Change:** `+73.3%`
+- **Observation:** This comparison measures the verifier plus its configured repairs; it does not isolate AST verification from repair.
+- **Paired McNemar Test (Config C vs B):** N=100, p=0.01921, discordant=19, odds ratio=3.75
 
 ### C. Evaluator Overhead in Benchmark Mode (Config D vs Config C)
-- **Evaluator Impact:** `-12.0%` (26.0% → 14.0%)
-- **Insight:** In high-concurrency benchmarking, running the LLM Evaluator after SQL execution doubles token consumption per query and triggers severe API rate limiting, causing unnecessary query timeouts without improving underlying SQL execution accuracy.
+- **Evaluator Impact:** `-12.0 pp` (26.0% → 14.0%)
+- **Observation:** The full configuration with evaluator has lower equivalence and execution success than Config C in the stored run; these results do not establish the cause of the drop.
 
 ---
 
@@ -53,12 +55,21 @@ This 4-way ablation isolates the scientific contributions of each architectural 
 
 ---
 
-## 4. Gating Decision for 500-Query Benchmark
+## 4. Preserved Repair Findings
 
-### Evaluation Criteria:
-- **Non-regression on Core Semantic Grounding:** PASSED (98.0% ranking alignment, 100% aggregation/time-grain/join alignment).
-- **500-Query Dataset Health:** PASSED (456/456 queries executable in SQLite, 0 hallucinations, 0 duplicate flaws).
-- **Production Configuration Selected:** **Config C (`rag_planner_verifier`)** (26.0% Equivalent Match, 65.0% SQL success, evaluator bypassed during benchmark runs to avoid token exhaustion).
+| Repair measure | Count |
+|---|---:|
+| Repair-triggered query cases | 101 |
+| Post-repair syntactically valid | 97 |
+| Semantic recoveries | 4 |
+| Semantic regressions | 22 |
 
-### Recommendation:
-> **PROCEED TO 500-QUERY BENCHMARK** using `tests/evaluation/run_benchmark_phase10.py` with Config C architecture (`--enable-evaluator false`) and 4-worker concurrency.
+## 5. Dataset and scope
+
+The current integrity artifact reports 500/500 executable ground-truth statements, 0 result-row-count mismatches, and 0 structural errors.
+
+The stored schema robustness outcomes are a deterministic simulation, not fresh inference under altered schema contexts. No calibrated abstention result is available. The 500-query run, ablation, and repair audit are separate historical experiments; do not interpret the four-way ablation as an isolated estimate of AST verification alone.
+
+Historical measured results and new offline analyses use frozen stored outputs. Future schema perturbation and selective-prediction interfaces are implemented but not freshly evaluated; per-query confidence, token, and cost data are absent.
+
+"The full 500-query benchmark was not rerun during this update because the existing benchmark is computationally expensive; this release performs offline analysis and infrastructure improvements around the frozen benchmark."

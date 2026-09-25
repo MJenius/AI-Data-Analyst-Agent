@@ -42,7 +42,7 @@ CREATE TABLE order_payments (
 
 DROP TABLE IF EXISTS order_reviews;
 CREATE TABLE order_reviews (
-    review_id TEXT PRIMARY KEY,
+    review_id TEXT NOT NULL,
     order_id TEXT NOT NULL,
     review_score INTEGER NOT NULL,
     review_comment_title TEXT,

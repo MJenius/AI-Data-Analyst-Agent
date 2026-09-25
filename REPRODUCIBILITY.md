@@ -42,9 +42,13 @@ The evaluation relies on the Brazilian E-Commerce Public Dataset by Olist (avail
    ```bash
    python data/build_database.py
    ```
-4. Verify database checksum:
-   - Expected path: `data/analytics.db`
-   - Expected SHA-256: `8550c4cc6d670aa0441bc898e47a57a40001858fc3f13dc5cb16fb90ca11c130`
+4. Build separately from the frozen benchmark database and verify the fresh-build checksum:
+   ```bash
+   python data/build_database.py --output data/analytics.rebuilt.db
+   ```
+   - Fresh-build SHA-256 (verified 2026-09-25): `6c7c3f35b57c91270065adb8e8dd2195dd79c5ce5511c69ff9ea29d1ea7d41c5`
+   - Frozen Phase 10 benchmark database SHA-256: `8550c4cc6d670aa0441bc898e47a57a40001858fc3f13dc5cb16fb90ca11c130`
+   - The rebuilt database is reproducible but differs from the frozen database; reproduce historical benchmark scores with the frozen database recorded in the experiment manifest.
 
 ---
 
@@ -108,6 +112,35 @@ Outputs:
 - Figures 1–7 in `docs/research_paper/figures/` (PDF, SVG, 300 DPI PNG)
 - Tables in `docs/research_paper/tables/`
 - LaTeX macros in `docs/research_paper/macros.tex`
+
+### Offline evidence report
+
+Historical outputs are frozen. Regenerate the derived subgroup/repair report and standard stored-result reports without model calls:
+
+```bash
+python tests/evaluation/run_final_research_validation.py
+python tests/evaluation/generate_offline_analysis.py
+python tests/evaluation/generate_ablation_report.py
+```
+
+"The full 500-query benchmark was not rerun during this update because the existing benchmark is computationally expensive; this release performs offline analysis and infrastructure improvements around the frozen benchmark."
+
+
+Recompute headline, ablation statistics, repair transitions, robustness simulation, and failure taxonomy from the stored benchmark artifacts without calling an LLM:
+
+```bash
+python tests/evaluation/run_final_research_validation.py
+python src/agent_platform/experiments/paper_generator.py --run-all
+```
+
+The stored robustness report is a deterministic degradation simulation, not a fresh run on perturbed schema context. For live perturbed-query inference, first generate a suite and pass it to the live runner (API credentials required):
+
+```bash
+python tests/evaluation/run_robustness_eval.py --source-dataset tests/evaluation/benchmark_dataset_v2.json --output-dataset results/phase10/ood_robustness_dataset.json
+python tests/evaluation/run_benchmark_phase10.py --dataset results/phase10/ood_robustness_dataset.json --workers 1
+```
+
+These are optional future live-inference commands for question-text robustness. Schema perturbation generation and a score-based selective-evaluation interface are implemented in `src/agent_platform/experiments/evaluation_support.py`; neither has been run against fresh model outputs. Historical results contain no confidence or retrieval score, so selective-risk values are unavailable.
 
 ---
 

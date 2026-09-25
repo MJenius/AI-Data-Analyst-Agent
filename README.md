@@ -1,4 +1,4 @@
-# Engineering Reliable LLM-Based Data Analysis: An Empirical Study of Schema Grounding, Planning, Verification, and SQL Repair
+# LLM Reliability & Evaluation Research Platform
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
@@ -7,6 +7,8 @@
 
 This repository contains the official implementation, evaluation harnesses, and publication artifacts for the research paper:  
 **"Engineering Reliable LLM-Based Data Analysis: An Empirical Study of Schema Grounding, Planning, Verification, and SQL Repair"** (August 2026).
+
+The reported 500-query results and 100-query component ablation are historical completed runs recorded in `results/phase10/`; they are not rerun by the unit-test command. The robustness artifact is a deterministic degradation simulation, not fresh inference on perturbed schemas. Schema perturbation and selective-prediction interfaces are implemented for future evaluation, but have not been freshly evaluated. Historical confidence, token, and cost measurements are unavailable.
 
 ---
 
@@ -21,30 +23,46 @@ To investigate the mechanisms that mitigate these failure modes, we evaluate an 
 
 ---
 
-## 📊 Audited Empirical Results (500-Query Benchmark)
+<!-- generated-results:start -->
+## 📊 Audited Empirical Results
 
-Evaluated over a public relational e-commerce data warehouse (the Olist Brazilian E-Commerce dataset, 9 tables, 100,000+ orders) across 8 business domains:
+Historical 500-query run (run date: 2026-08-19; summary regenerated from stored per-query results):
 
-| Metric | Empirical Value | 95% Confidence Interval | Evaluation Method |
-| :--- | :---: | :---: | :--- |
-| **Result Equivalence Rate** | **73.40%** (367 / 500) | **[69.26%, 77.18%]** | Wilson Score (continuity-corrected) |
-| *Clopper-Pearson Exact CI* | 73.40% (367 / 500) | [69.30%, 77.22%] | Clopper-Pearson Exact |
-| **Exact Match Rate** | **31.00%** (155 / 500) | [27.01%, 35.29%] | Wilson Score (cc) |
-| **SQL Execution Success Rate** | **100.00%** (500 / 500) | [99.05%, 100.00%] | Wilson Score (cc) |
-| **Table Exact Match Accuracy** | **82.60%** (413 / 500) | [78.96%, 85.74%] | Wilson Score (cc) |
-| **Table Macro Precision** | **93.07%** | — | Macro-averaged table precision |
-| **Table Macro Recall** | **95.33%** | — | Macro-averaged table recall |
-| **Mean Latency** | **64.04s** | [61.27s, 66.90s] | BCa Bootstrap ($N=2000$) |
-| **Provider Errors / 429s / Timeouts** | **0 / 0 / 0** | — | 100% Request Completion |
+| Metric | Result |
+|---|---:|
+| Result equivalence | 367/500 (73.4% [69.3%, 77.2%]) |
+| Exact match | 155/500 (31.0%) |
+| SQL execution success | 500/500 (100.0% [99.0%, 100.0%]) |
+| Table exact match | 413/500 (82.6%) |
+| Mean latency | 64.04s (p95 121.92s) |
 
----
+### Matched 100-query ablation
 
-## 🔬 Key Scientific Insights
+| Configuration | Equivalence | Exact | SQL execution | Mean latency |
+|---|---:|---:|---:|---:|
+| Config A: RAG Only (Fallback Baseline) | 19.0% | 7.0% | 99.0% | 152.97s |
+| Config B: RAG + Planner (Unverified) | 15.0% | 7.0% | 34.0% | 85.81s |
+| Config C: RAG + Planner + Verifier | 26.0% | 13.0% | 65.0% | 209.38s |
+| Config D: Full System (with Evaluator) | 14.0% | 10.0% | 45.0% | 232.63s |
 
-1. **Controlled Component Ablation**: In a 100-query matched evaluation, activating AST-based structural verification significantly increases execution reliability from **34.0% to 65.0%** and result equivalence from **15.0% to 26.0%** over unverified planners (McNemar exact $p=0.0192$, $\text{Odds Ratio}=3.75$).
-2. **The Self-Repair Trade-Off**: An exhaustive audit of 101 repair events demonstrates that compiler execution success must not be equated with semantic repair: while 97 of 101 post-repair queries (96.0%) were syntactically valid and preserved 49 valid queries, aggressive repair rules caused **22 false-positive regressions** against only **4 genuine recoveries**.
-3. **AST Failure Taxonomy**: Diagnostic diffing of all 133 non-equivalent queries identifies missing join paths (27.8%), filter omissions/errors (24.8%), and aggregation mismatches (24.1%) as the dominant remaining failure modes.
-4. **Controlled Synthetic Perturbation Robustness**: Evaluated across 5 perturbation vectors ($N=50$), demonstrating high retention under paraphrasing, synonym replacement, and ranking variants, with pronounced vulnerability under typographical noise (57.1% retention).
+Config C (RAG + Planner + Verifier/Repair) vs Config B improves equivalence by +11.0 percentage points (+73.3% relative); paired McNemar p=0.01921, verifier-vs-planner odds ratio=3.75. This ablation combines verification and repair.
+
+**Repair trade-off:** 101 repair-triggered queries: 97/101 syntactically valid after repair, 4 semantic recoveries, 22 semantic regressions.
+
+### Synthetic query-text robustness simulation (not fresh LLM inference)
+
+| Perturbation | N | Equivalence retention |
+|---|---:|---:|
+| paraphrase | 10 | 80.0% |
+| ranking_variant | 10 | 100.0% |
+| synonym | 10 | 100.0% |
+| temporal_variant | 10 | 85.7% |
+| typo | 10 | 57.1% |
+
+The evaluator-enabled Config D scores below Config C (see the generated [ablation report](results/phase10/ablation/ablation_report.md)). Schema perturbation and selective prediction are implemented but not freshly evaluated; historical token and cost estimates are unavailable.
+
+"The full 500-query benchmark was not rerun during this update because the existing benchmark is computationally expensive; this release performs offline analysis and infrastructure improvements around the frozen benchmark."
+<!-- generated-results:end -->
 
 ---
 
@@ -61,12 +79,12 @@ User Question
      │
      ▼
 [3. Deterministic Plan Validator]  Statically checks catalog & foreign-key paths
-     │ (Prunes hallucinations prior to code generation)
+     │ (Rejects invalid tables, columns, and join paths before SQL generation)
      ▼
 [4. SQL Generation & AST Verifier] SQLGlot dialect conversion, grain & fan-out checks
      │ ◄─── Closed-Loop Multi-Turn Repair Loop (up to 2 correction rounds)
      ▼
-[5. Sandboxed SQLite DB Engine]    PRAGMA query_only = ON (100% execution reliability)
+[5. Sandboxed SQLite DB Engine]    PRAGMA query_only = ON (500-query run: 100% SQL execution success)
      │
      ▼
 [6. Evaluator & Executive Summary] Formulates verified findings & confidence score
@@ -103,6 +121,12 @@ User Question
 ├── CITATION.cff                  # Citation metadata
 └── pyproject.toml                # Project specification & dependencies
 ```
+
+## Historical and offline evaluation status
+
+The 500-query benchmark, matched 100-query ablation, Spider probe, and repair audit are historical measured results. `results/phase10/offline_analysis.md` adds query-type, difficulty, domain, latency, execution/correctness-gap, repair-event, and repair-transition analyses from the frozen per-query files. Future schema-perturbation, selective-prediction, baseline-ladder, and cost/call instrumentation support is implemented but not measured.
+
+"The full 500-query benchmark was not rerun during this update because the existing benchmark is computationally expensive; this release performs offline analysis and infrastructure improvements around the frozen benchmark."
 
 ---
 

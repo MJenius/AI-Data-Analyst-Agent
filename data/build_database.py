@@ -42,9 +42,6 @@ TABLE_FILES = {
     "product_category_name_translation": "product_category_name_translation.csv",
 }
 
-EXPECTED_DB_SHA256 = "8550c4cc6d670aa0441bc898e47a57a40001858fc3f13dc5cb16fb90ca11c130"
-
-
 def compute_sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -90,7 +87,7 @@ def build_database(data_dir: Path, output_db: Path) -> None:
     for table_name, filename in TABLE_FILES.items():
         csv_path = data_dir / filename
         logger.info("Ingesting %s into table '%s'...", filename, table_name)
-        with open(csv_path, "r", encoding="utf-8", errors="replace") as f:
+        with open(csv_path, "r", encoding="utf-8-sig", errors="replace") as f:
             reader = csv.reader(f)
             headers = next(reader)
             placeholders = ", ".join(["?"] * len(headers))

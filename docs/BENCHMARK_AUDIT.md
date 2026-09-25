@@ -128,3 +128,8 @@ These are false positives from the audit script's simplistic table-name detectio
 4. Use `sql_form_similarity` only as a style indicator, not correctness
 5. Monitor `table_accuracy` for RAG/schema-retrieval improvements
 6. The 1% result correctness indicates the current model generates syntactically valid but semantically different SQL
+
+
+## Frozen Phase 10 result update
+
+For the current frozen Phase 10 run, use `results/phase10/offline_analysis.md` and `results/phase10/offline_analysis.json` for performance by query type, difficulty, and domain, repair transitions, and latency. The stored per-query artifact is `results/phase10/live_500_benchmark_run/summary.json`. It does not store confidence, retrieval scores, planner traces, result sets, token counts, or costs. Schema-structure perturbation generators and selective-prediction/instrumentation interfaces are implemented but unevaluated.

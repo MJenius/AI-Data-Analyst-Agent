@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "source": "frozen results/phase10/live_500_benchmark_run/summary.json",
+  "query_count": 500,
+  "by_query_type": {
+    "aggregated_table": {
+      "n": 43,
+      "equivalent": 14,
+      "equivalence_rate": 0.32558139534883723,
+      "execution_success": 43,
+      "execution_rate": 1.0
+    },
+    "ranked_list": {
+      "n": 140,
+      "equivalent": 68,
+      "equivalence_rate": 0.4857142857142857,
+      "execution_success": 140,
+      "execution_rate": 1.0
+    },
+    "single_value": {
+      "n": 268,
+      "equivalent": 242,
+      "equivalence_rate": 0.9029850746268657,
+      "execution_success": 268,
+      "execution_rate": 1.0
+    },
+    "time_series": {
+      "n": 49,
+      "equivalent": 43,
+      "equivalence_rate": 0.8775510204081632,
+      "execution_success": 49,
+      "execution_rate": 1.0
+    }
+  },
+  "by_complexity": {
+    "easy": {
+      "n": 114,
+      "equivalent": 101,
+      "equivalence_rate": 0.8859649122807017,
+      "execution_success": 114,
+      "execution_rate": 1.0
+    },
+    "hard": {
+      "n": 110,
+      "equivalent": 52,
+      "equivalence_rate": 0.4727272727272727,
+      "execution_success": 110,
+      "execution_rate": 1.0
+    },
+    "medium": {
+      "n": 276,
+      "equivalent": 214,
+      "equivalence_rate": 0.7753623188405797,
+      "execution_success": 276,
+      "execution_rate": 1.0
+    }
+  },
+  "by_domain": {
+    "Customers & Geography": {
+      "n": 65,
+      "equivalent": 52,
+      "equivalence_rate": 0.8,
+      "execution_success": 65,
+      "execution_rate": 1.0
+    },
+    "Logistics & Operations": {
+      "n": 60,
+      "equivalent": 34,
+      "equivalence_rate": 0.5666666666666667,
+      "execution_success": 60,
+      "execution_rate": 1.0
+    },
+    "Orders & Transactions": {
+      "n": 65,
+      "equivalent": 59,
+      "equivalence_rate": 0.9076923076923077,
+      "execution_success": 65,
+      "execution_rate": 1.0
+    },
+    "Payments & Installments": {
+      "n": 60,
+      "equivalent": 43,
+      "equivalence_rate": 0.7166666666666667,
+      "execution_success": 60,
+      "execution_rate": 1.0
+    },
+    "Products & Categories": {
+      "n": 65,
+      "equivalent": 50,
+      "equivalence_rate": 0.7692307692307693,
+      "execution_success": 65,
+      "execution_rate": 1.0
+    },
+    "Revenue & Sales": {
+      "n": 65,
+      "equivalent": 46,
+      "equivalence_rate": 0.7076923076923077,
+      "execution_success": 65,
+      "execution_rate": 1.0
+    },
+    "Reviews & Satisfaction": {
+      "n": 60,
+      "equivalent": 28,
+      "equivalence_rate": 0.4666666666666667,
+      "execution_success": 60,
+      "execution_rate": 1.0
+    },
+    "Sellers & Fulfillment": {
+      "n": 60,
+      "equivalent": 55,
+      "equivalence_rate": 0.9166666666666666,
+      "execution_success": 60,
+      "execution_rate": 1.0
+    }
+  },
+  "execution_correctness_gap": {
+    "execution_success": 500,
+    "execution_success_but_not_equivalent": 133
+  },
+  "error_categories": {
+    "none": 500
+  },
+  "repair": {
+    "triggered_queries": 101,
+    "untriggered_queries": 399,
+    "fraction_of_benchmark": 0.202,
+    "triggered_equivalence_rate": 0.5742574257425742,
+    "untriggered_equivalence_rate": 0.7744360902255639,
+    "event_count_distribution": {
+      "0": 399,
+      "1": 30,
+      "2": 40,
+      "3": 9,
+      "4": 22
+    },
+    "transition_counts": {
+      "semantic_recovery": 4,
+      "syntactic_only_recovery": 0,
+      "no_meaningful_change": 75,
+      "semantic_regression": 22,
+      "execution_regression": 4,
+      "failed_repair": 26
+    },
+    "classification_rows": [
+      {
+        "class": "semantic_recovery",
+        "count": 4,
+        "rate_of_triggered": 0.039603960396039604
+      },
+      {
+        "class": "syntactic_only_recovery",
+        "count": 0,
+        "rate_of_triggered": 0.0
+      },
+      {
+        "class": "no_meaningful_change",
+        "count": 75,
+        "rate_of_triggered": 0.7425742574257426
+      },
+      {
+        "class": "semantic_regression",
+        "count": 22,
+        "rate_of_triggered": 0.21782178217821782
+      },
+      {
+        "class": "execution_regression",
+        "count": 4,
+        "rate_of_triggered": 0.039603960396039604
+      },
+      {
+        "class": "failed_repair",
+        "count": 26,
+        "rate_of_triggered": 0.25742574257425743
+      }
+    ],
+    "recovery_rate": 0.039603960396039604,
+    "regression_rate": 0.21782178217821782,
+    "net_semantic_effect": -18
+  },
+  "latency_seconds": {
+    "n": 500,
+    "mean": 64.04131,
+    "median": 56.4675,
+    "min": 14.151,
+    "max": 234.057,
+    "p95": 121.91919999999995
+  },
+  "confidence": {
+    "available": false,
+    "selective_analysis": null
+  },
+  "stored_fields_audit": {
+    "available_per_query": [
+      "actual_sql",
+      "category",
+      "difficulty",
+      "equivalent_match",
+      "error",
+      "error_category",
+      "exact_match",
+      "expected_tables",
+      "is_provider_error",
+      "latency_seconds",
+      "queried_tables",
+      "query_id",
+      "question",
+      "repair_events",
+      "rescore_note",
+      "row_count_match",
+      "sql_execution_success",
+      "table_exact_match",
+      "table_precision",
+      "table_recall"
+    ],
+    "not_stored_per_query": [
+      "reference_sql",
+      "result_sets",
+      "validation_trace",
+      "planner_output",
+      "retrieval_scores",
+      "confidence",
+      "model_calls",
+      "token_counts",
+      "cost"
+    ]
+  }
+}

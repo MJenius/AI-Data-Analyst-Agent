@@ -82,7 +82,7 @@ We evaluate our system on a multi-table relational e-commerce schema constructed
 - **Benchmark Corpus:** A frozen 500-query benchmark dataset (`benchmark_dataset_500.json`) stratified across 8 business domains and 3 difficulty tiers (Easy: 114, Medium: 276, Hard: 110).
 
 ### B. LLM Inference & Execution Configuration
-All benchmark runs utilize NVIDIA Nemotron-3 Super 120B-A12B (`nvidia/nemotron-3-super-120b-a12b`) via the NVIDIA NIM inference API with single-worker execution (workers=1, deterministic temperature $T=0.0$, seed=42; benchmark execution date: August 19, 2026). The production 500-query benchmark deploys the 4-stage verified pipeline (Schema RAG, Plan Validation, SQL Synthesis, AST Verification & Repair); the post-execution evaluator agent was bypassed during the 500-query run to eliminate iterative rewriting latency and API rate-limiting overhead.
+All benchmark runs utilize NVIDIA Nemotron-3 Super 120B-A12B (`nvidia/nemotron-3-super-120b-a12b`) via the NVIDIA NIM inference API with single-worker execution (workers=1, deterministic temperature $T=0.0$, seed=42; benchmark execution date: August 19, 2026). The primary 500-query evaluation used Schema RAG, Plan Validation, SQL Synthesis, and AST Verification & Repair; the post-execution evaluator agent was disabled. In the separate 100-query ablation, the evaluator-enabled configuration scored below the verifier configuration and had higher mean latency; the available runs do not establish why.
 
 ### C. Evaluation Metrics & Methodological Definitions
 - **Result Equivalence Rate under Study Comparator (95% Wilson CI):** Evaluates whether executed SQL results match ground-truth result sets under row-order invariance. Numeric values are rounded to two decimal places; strings are stripped and lowercased; rows are compared as multisets (using item Counters) while preserving positional column semantics.
@@ -145,11 +145,11 @@ To evaluate the marginal impact of sequential pipeline components, we evaluated 
 | **Config C** | RAG + Planner + AST Structural Verifier & Repair | **65.0%** | **26.0%** | **60.8%** | 209.4s |
 | **Config D** | Full Pipeline with Post-Execution Evaluator Agent | 45.0% | 14.0% | 42.3% | 232.6s |
 
-Adding an unverified planner (Config B) causes execution success to drop from 99.0% to 34.0% and result equivalence to decline from 19.0% to 15.0%, because unconstrained multi-step DAG planning introduces complex structural and alias errors. Activating the AST verification and repair stage (Config C) substantially restores reliability: execution success rises from 34.0% to 65.0% (+31.0%), and result equivalence improves from 15.0% to 26.0% (+11.0%).
+In this 100-query ablation, adding the unverified planner (Config B) coincides with execution success falling from 99.0% to 34.0% and result equivalence falling from 19.0% to 15.0%. Enabling the combined AST verification and repair stage (Config C) raises execution success to 65.0% (+31 percentage points) and result equivalence to 26.0% (+11 percentage points). This ablation does not separate verification from repair.
 
 In a matched paired McNemar test on the 100 identical queries, Config C demonstrates a statistically significant improvement over Config B for result equivalence (exact binomial $p = 0.0192 < 0.05$, Odds Ratio=3.75, with 15 queries solved only by Config C vs. 4 solved only by Config B), establishing that adding the AST-based verification and repair stage significantly improves result equivalence over unverified planning. While the AST verifier serves as the deterministic filtering and triggering mechanism, this empirical gain reflects the combined effect of verification and verifier-guided repair rather than isolated verification alone.
 
-Activating a post-execution evaluator agent (Config D) degrades execution success to 45.0% and result equivalence to 14.0%, while increasing mean latency to 232.6s due to LLM hallucinations during post-execution iterative rewriting. Consequently, the evaluator agent was disabled, and Config C's verified architecture was adopted as the production pipeline for the primary 500-query benchmark (73.4% result equivalence, 100.0% execution success, 64.04s mean latency).
+The evaluator-enabled configuration (Config D) has 45.0% execution success, 14.0% result equivalence, and 232.6s mean latency in the stored ablation, compared with Config C's 65.0%, 26.0%, and 209.4s. These observed differences do not establish that evaluator rewriting caused the score change. The primary 500-query evaluation, run without the evaluator, achieved 73.4% result equivalence, 100.0% execution success, and 64.04s mean latency.
 
 ---
 
@@ -279,3 +279,10 @@ In this study, we investigated the architectural mechanisms governing the reliab
 [13] N. Reimers and I. Gurevych. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. In *EMNLP-IJCNLP*, pages 3982–3992, 2019.  
 [14] Q. McNemar. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, 12(2):153–157, 1947.  
 [15] R. G. Newcombe. Two-sided confidence intervals for the single proportion: comparison of seven methods. *Statistics in Medicine*, 17(8):857–872, 1998.
+
+
+## Frozen-results update status (2026-09-25)
+
+Historical measured outcomes remain the 500-query run (73.4% equivalence, 31.0% exact match, 100% execution), matched 100-query ablation (Config C 26% vs Config B 15%; paired McNemar p=0.01921), repair audit (4 semantic recoveries, 22 semantic regressions), and Spider transfer probe (9/50 equivalent). These were not rerun. New offline breakdowns are generated from stored per-query JSON in `results/phase10/offline_analysis.md`. Future schema perturbation and score-based abstention interfaces exist but have not been freshly evaluated. Stored per-query records do not provide token, cost, confidence, retrieval-score, planner-output, or validation-trace data.
+
+"The full 500-query benchmark was not rerun during this update because the existing benchmark is computationally expensive; this release performs offline analysis and infrastructure improvements around the frozen benchmark."
