@@ -28,6 +28,7 @@ from agent_platform.tools.sql_verifier import SQLSemanticVerifier, VerificationL
 
 
 logger = logging.getLogger(__name__)
+SAFE_FALLBACK_SQL = "SELECT name, type FROM sqlite_master WHERE type='table' ORDER BY name;"
 
 
 class AnalyticsPlannerAgent:
@@ -633,7 +634,7 @@ class AnalyticsExecutorAgent:
         lowered = f"{task} {core_step}".lower()
 
         if "schema" in core_step and "calculate" not in core_step:
-            return "SELECT name, type FROM sqlite_master WHERE type='table' ORDER BY name;"
+            return SAFE_FALLBACK_SQL
         
         # Use query plan fields if available for grounding
         tables = query_plan.required_tables if query_plan and query_plan.required_tables else []

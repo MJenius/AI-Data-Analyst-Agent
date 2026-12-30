@@ -15,12 +15,20 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "docs" / "research_paper" / "ARTIFACT_MANIFEST.json"
 
 
-def compute_sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
-    return h.hexdigest()
+# Git normalizes text on checkout; freeze canonical LF bytes for known UTF-8
+# repository source/artifacts, while keeping binary files strictly byte-for-byte.
+TEXT_SUFFIXES = {".py", ".sql", ".json", ".md", ".tex", ".bib", ".svg", ".cff", ".toml", ".yml", ".yaml"}
+
+def canonical_artifact_bytes(path: Path) -> bytes:
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES or path.name == "LICENSE":
+        data.decode("utf-8")  # Fail closed if a text artifact is not UTF-8.
+        return data.replace(b"\r\n", b"\n")
+    return data
+
+def artifact_metadata(path: Path) -> dict:
+    data = canonical_artifact_bytes(path)
+    return {"sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data), "is_external": False}
 
 
 def generate_manifest():
@@ -97,6 +105,12 @@ def generate_manifest():
         "CONTRIBUTING.md",
         "README.md",
         "pyproject.toml",
+        ".github/workflows/ci.yml",
+        "tests/evaluation/generate_manifest.py",
+        "tests/evaluation/verify_manifest.py",
+        "tests/evaluation/freeze_publication_artifacts.py",
+        "tests/unit/test_artifact_manifest.py",
+        "tests/unit/test_spider_eval_provenance.py",
     ]
 
     tracked_artifacts = {}
@@ -104,13 +118,7 @@ def generate_manifest():
     for rel_path in tracked_files:
         p = ROOT / rel_path
         if p.exists():
-            sha = compute_sha256(p)
-            size = p.stat().st_size
-            tracked_artifacts[rel_path.replace("\\", "/")] = {
-                "sha256": sha,
-                "size_bytes": size,
-                "is_external": False,
-            }
+            tracked_artifacts[rel_path.replace("\\", "/")] = artifact_metadata(p)
         else:
             missing_tracked.append(rel_path)
 
@@ -118,9 +126,10 @@ def generate_manifest():
         raise FileNotFoundError(f"Missing required tracked artifacts: {missing_tracked}")
 
     # 2. External Data Artifacts (Built from source / downloaded from Kaggle)
-    db_path = ROOT / "data" / "analytics.db"
-    db_sha = compute_sha256(db_path) if db_path.exists() else "8550c4cc6d670aa0441bc898e47a57a40001858fc3f13dc5cb16fb90ca11c130"
-    db_size = db_path.stat().st_size if db_path.exists() else 160145408
+    # The historical benchmark DB checksum is immutable; a rebuilt DB can
+    # have a different checksum and is not the original benchmark artifact.
+    db_sha = "8550c4cc6d670aa0441bc898e47a57a40001858fc3f13dc5cb16fb90ca11c130"
+    db_size = 160145408
 
     external_artifacts = {
         "data/analytics.db": {
@@ -139,9 +148,12 @@ def generate_manifest():
     manifest = {
         "title": "Frozen Publication Artifact Manifest",
         "paper_title": "Engineering Reliable LLM-Based Data Analysis: An Empirical Study of Schema Grounding, Planning, Verification, and SQL Repair",
-        "version": "1.0.1",
-        "timestamp_utc": "2026-08-19T10:00:00Z",
-        "status": "FROZEN_FOR_PUBLICATION",
+        "version": "1.0.2",
+        "timestamp_utc": "2026-12-30T00:00:00Z",
+        "status": "CURRENT_REPOSITORY_SNAPSHOT_OF_HISTORICAL_EVALUATION",
+        "hash_policy": "utf8-lf-for-text-raw-bytes-for-binary",
+        "historical_manifest_commit": "61e30c02d1e24b8dadd8382dab7dcb9e8ba66b9f",
+        "historical_evaluation_rerun": False,
         "author": "Mevin Jose",
         "verified_metrics": {
             "total_queries": 500,

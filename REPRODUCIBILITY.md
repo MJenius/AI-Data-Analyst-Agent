@@ -71,6 +71,9 @@ python tests/evaluation/validate_500_dataset.py
 - Expected benchmark path: `tests/evaluation/benchmark_dataset_500.json`
 - Expected SHA-256: `0c9807d5867ff9cb6a9252437dab31660b62b2e6c9d09c5e54b1dfc7edc43e04`
 
+- The historical benchmark hash above reflects the original Windows artifact. The current repository manifest canonicalizes UTF-8 text line endings to LF and hashes binary artifacts exactly, so Windows/Unix checkouts agree without accepting content changes.
+- Verify the repository snapshot: `python tests/evaluation/verify_manifest.py`. To intentionally refresh it after reviewed changes, run `python tests/evaluation/generate_manifest.py` and commit the updated manifest. This does **not** rerun the benchmark or revise the historical external database checksum.
+
 ---
 
 ## 5. Running Evaluations
@@ -109,7 +112,7 @@ Regenerate all publication artifacts from the latest evaluation summary:
 python src/agent_platform/experiments/paper_generator.py --run-all
 ```
 Outputs:
-- Figures 1–7 in `docs/research_paper/figures/` (PDF, SVG, 300 DPI PNG)
+- Figures 1â€“7 in `docs/research_paper/figures/` (PDF, SVG, 300 DPI PNG)
 - Tables in `docs/research_paper/tables/`
 - LaTeX macros in `docs/research_paper/macros.tex`
 

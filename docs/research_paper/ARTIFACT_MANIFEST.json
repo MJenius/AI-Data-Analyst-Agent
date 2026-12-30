@@ -1,9 +1,12 @@
 {
   "title": "Frozen Publication Artifact Manifest",
   "paper_title": "Engineering Reliable LLM-Based Data Analysis: An Empirical Study of Schema Grounding, Planning, Verification, and SQL Repair",
-  "version": "1.0.1",
-  "timestamp_utc": "2026-08-19T10:00:00Z",
-  "status": "FROZEN_FOR_PUBLICATION",
+  "version": "1.0.2",
+  "timestamp_utc": "2026-12-30T00:00:00Z",
+  "status": "CURRENT_REPOSITORY_SNAPSHOT_OF_HISTORICAL_EVALUATION",
+  "hash_policy": "utf8-lf-for-text-raw-bytes-for-binary",
+  "historical_manifest_commit": "61e30c02d1e24b8dadd8382dab7dcb9e8ba66b9f",
+  "historical_evaluation_rerun": false,
   "author": "Mevin Jose",
   "verified_metrics": {
     "total_queries": 500,
@@ -15,133 +18,133 @@
   },
   "tracked_repository_artifacts": {
     "data/schema.sql": {
-      "sha256": "6cdfed56ece9a1093e3998a6e0ef9cc3e9e2298cde66adf2b18769d28e149833",
-      "size_bytes": 2974,
+      "sha256": "6c95444e5c4a37b20d705b9018577315dcedc2b45415c98357851f2b97645abb",
+      "size_bytes": 2971,
       "is_external": false
     },
     "data/build_database.py": {
-      "sha256": "d5ed978877a6e87b9911663eca4ccce9380e869e3ba32d241fef118da76a92d8",
-      "size_bytes": 5924,
+      "sha256": "f1dc39765a074dbc3389f24297755999a5faad0d050a4c4dc40af26cb2d8e09d",
+      "size_bytes": 5689,
       "is_external": false
     },
     "tests/evaluation/benchmark_dataset_500.json": {
-      "sha256": "0c9807d5867ff9cb6a9252437dab31660b62b2e6c9d09c5e54b1dfc7edc43e04",
-      "size_bytes": 723001,
+      "sha256": "7c85222315899ecb871c951d8fae58b9a0ee796201bd497905c69cc09ffe8dc7",
+      "size_bytes": 696863,
       "is_external": false
     },
     "tests/evaluation/run_benchmark_phase10.py": {
-      "sha256": "b6ecb3487d2d62e0f70e5c8954eca1d5cfef68f9df55450d0847530335cef662",
-      "size_bytes": 16584,
+      "sha256": "6968b79821122bd49d94076082e635b6e8503c80167732e6f02e41b1f63c0fee",
+      "size_bytes": 16182,
       "is_external": false
     },
     "tests/evaluation/run_ablation_study.py": {
-      "sha256": "998267ac1d067c2197579c13116e4c2de508f9f314df5a75adf54ad1bfe8ef56",
-      "size_bytes": 17055,
+      "sha256": "468425aba455bc36536e15f71f297699f517f683ab9a947bc4bf6cff5cf7fa33",
+      "size_bytes": 16661,
       "is_external": false
     },
     "tests/evaluation/rescore_500_benchmark.py": {
-      "sha256": "e5ba40a10514657d09596a3249b6d0fd344d0a32715e10a692558fa8c2645fb8",
-      "size_bytes": 5267,
+      "sha256": "b09db5d57e0fc815cb5fd7750d9e105db5e8c2c1832518d159f54954ecfcbfa6",
+      "size_bytes": 5142,
       "is_external": false
     },
     "tests/evaluation/validate_500_dataset.py": {
-      "sha256": "b76d9ff0837c6edecec8148d1c38fccf26bd502bca449426abb787d249e8f4e2",
-      "size_bytes": 11156,
+      "sha256": "c963caaf09df1002fc355d0276fdfbc514ed1591b1530fa5828b9ba9b883c3cd",
+      "size_bytes": 10890,
       "is_external": false
     },
     "tests/evaluation/audit_sample_evaluator.py": {
-      "sha256": "e7317d101e8632e859ccba1b86545eb26b7964e0aae7bf43d9b7ecdf86196372",
-      "size_bytes": 7230,
+      "sha256": "0ad0e93e5f3dfae30b332b2dad2051321d0137820e3781b289614b9ae2b5089c",
+      "size_bytes": 7075,
       "is_external": false
     },
     "tests/evaluation/run_final_research_validation.py": {
-      "sha256": "2921d70e4f92b2deaef4067b95521fe8be15ba5d014af4a1ae6c5ec7687c6ae1",
-      "size_bytes": 32258,
+      "sha256": "0dd0b8151adbf31b2671726036232fc393c4d3f4bcd4fe9a3a4281513e2c27af",
+      "size_bytes": 31555,
       "is_external": false
     },
     "tests/unit/test_compare_results.py": {
-      "sha256": "0df8ccc9c715bce715f6137d92cbeb438a5d8ea01973d1fc0239411a32b4f5cf",
-      "size_bytes": 7484,
+      "sha256": "203dd2932cdde3f3d144b403ec24d01a39d3db23d4b2d80a960c6eac75fda2c5",
+      "size_bytes": 7301,
       "is_external": false
     },
     "tests/unit/test_statistics.py": {
-      "sha256": "f58a14fbcdf80ce0553851a284aa58d60c295a287b328227c4053f43dbc94e2e",
-      "size_bytes": 5853,
+      "sha256": "b096b71ea0b25b8281ca8aa4cd3f68de6b6ad1cf5adeab7c67991e6229ddff31",
+      "size_bytes": 5708,
       "is_external": false
     },
     "tests/unit/test_paper_generator.py": {
-      "sha256": "1dafef8b21cd61f3dad993a805d68b30322aa138303d7e717c585eb8352b9801",
-      "size_bytes": 2836,
+      "sha256": "7ab10ee3a5a3f8ddbb7908af2861a8b6ab69900ac29f78c229252ed6ee268ce5",
+      "size_bytes": 2771,
       "is_external": false
     },
     "tests/unit/test_failure_taxonomy.py": {
-      "sha256": "1960f4ba5d8fee9173f92bb7551026833871e90990b4ad6eaa985a480926f304",
-      "size_bytes": 3218,
+      "sha256": "f76fd92f438f7ee890ec4740a372a97a5a954fe058c3f7a48a6898c97bc86b76",
+      "size_bytes": 3138,
       "is_external": false
     },
     "tests/unit/test_robustness.py": {
-      "sha256": "0b522cc392fe2c5472996d9598fd41514d3f3d2ea7d66c40c0190bd284a56e4d",
-      "size_bytes": 2817,
+      "sha256": "80094418bf2e44e7ef80d2372d98e7d72ba7f9cfe5e287ab5f2702ed09fa7450",
+      "size_bytes": 2738,
       "is_external": false
     },
     "tests/unit/test_cost_latency.py": {
-      "sha256": "6d0ee0c11b5ffbe905428fb85db619bfe7d3f7f8c97329a15230353a66e7a77d",
-      "size_bytes": 3364,
+      "sha256": "334023e8105692da131378a0c588a29540d9ab9725589317a1bb476e7cd95f68",
+      "size_bytes": 3285,
       "is_external": false
     },
     "tests/unit/test_ranking_semantics.py": {
-      "sha256": "b95eae18c33608d7155dade9f85d12762b51969acb19ffd5bd9abbf0b8bfb197",
-      "size_bytes": 13259,
+      "sha256": "599a34d52f01f29785dde2915a9e417dd4e227e6e0544ed60545b08f876d6eec",
+      "size_bytes": 13002,
       "is_external": false
     },
     "tests/unit/test_sql_truncation.py": {
-      "sha256": "59cb0a2bc01af268385191a122dbb50a00b1fdb42b476edb722ce7d35a84c63f",
-      "size_bytes": 8082,
+      "sha256": "a963d351bcbdfc14742233816f9aa51b36ef9d95913cc8ff52ea48d2e1aa5c3d",
+      "size_bytes": 7857,
       "is_external": false
     },
     "tests/unit/test_reproducibility.py": {
-      "sha256": "87f8928a61bfdd09162a04e7c1afaf99fba7d3bd7202f6693ce6d6af824a1a51",
-      "size_bytes": 2604,
+      "sha256": "b959045d5961e0826f9adca854e8808d14c75f71afe350d7a1ac48399184b516",
+      "size_bytes": 2528,
       "is_external": false
     },
     "results/phase10/live_500_benchmark_run/summary.json": {
-      "sha256": "d3631f16a2e6888fa968f47d95c7fab52d4b9fcd404f2f5d9aed5452f4406e12",
-      "size_bytes": 785870,
+      "sha256": "2b35daebd768ba42065e9056813b4a84209645281a7ec56420e37f4f5db8556c",
+      "size_bytes": 768707,
       "is_external": false
     },
     "results/phase10/final_research_validation_report.json": {
-      "sha256": "79d7269b7d89914a6a3ff01a980e1b3c01d3f7fac54caea2dadf3a6c0f65f04c",
-      "size_bytes": 43752,
+      "sha256": "3dedb0457165ee9137468cb2c583ebc4ec1c2399c92346b8ebba04a2de0aa806",
+      "size_bytes": 42732,
       "is_external": false
     },
     "results/phase10/benchmark_500_validation_report.json": {
-      "sha256": "3bd124af6cc259d6dc0b00defcc12f405570dd5ffe95e946e4e40cd8f3dab6de",
-      "size_bytes": 1401,
+      "sha256": "c28a5c8253be2261db361bd5297daec98996f5723f3a2efaf6b69991ca3c1598",
+      "size_bytes": 1355,
       "is_external": false
     },
     "results/phase10/repair_audit_cache.json": {
-      "sha256": "2a75f5669ceb676f8e0fc9b789bb7d2491a6d930d285c890ee69fa6b6f578b8f",
-      "size_bytes": 16169,
+      "sha256": "2d833b7521a49214d69e2ab79772fdda4d217afc0851b56da754d3fd517d0422",
+      "size_bytes": 15849,
       "is_external": false
     },
     "results/phase10/ablation/rag_only/checkpoint.json": {
-      "sha256": "ab01a9a705114e50cf680e675051764d10ec8ea221c550dfd6c1d4b8a0cac89a",
-      "size_bytes": 71460,
+      "sha256": "7a332475cf873c1fcd70a968ec24237bf787c0ba59317f752d1f3508e43b0557",
+      "size_bytes": 69812,
       "is_external": false
     },
     "results/phase10/ablation/rag_planner/checkpoint.json": {
-      "sha256": "5dc34ea637c0dc3263b9394fced34b125c904db2af4f97027d2f2d9c890c15f0",
-      "size_bytes": 50923,
+      "sha256": "7316082193352821c61bdfabb867f66cb1c003491bd947fa3552c7ace51dfb72",
+      "size_bytes": 49275,
       "is_external": false
     },
     "results/phase10/ablation/rag_planner_verifier/checkpoint.json": {
-      "sha256": "8e471de9c74c06e9932a6c08d660554b3020ac8e6eb99e1465383092c6517ed9",
-      "size_bytes": 58542,
+      "sha256": "e86f73745b94df432710202b164748033eeb8b94f18672d3dbdb570d27307574",
+      "size_bytes": 56894,
       "is_external": false
     },
     "results/phase10/ablation/full_system/checkpoint.json": {
-      "sha256": "a31fdda5c3a7806f88e000a51fccbf9c2a88497b6365d0f9088391a735ff6e56",
-      "size_bytes": 54138,
+      "sha256": "4a3295eea3c2dad73f8e901236e9ff87be53775261a8f2a58bc02b0aa2d91935",
+      "size_bytes": 52490,
       "is_external": false
     },
     "docs/research_paper/latex/main.tex": {
@@ -150,33 +153,33 @@
       "is_external": false
     },
     "docs/research_paper/latex/references.bib": {
-      "sha256": "bf9eb5e87206cb5031fdd29a33e1f14ff13905f721a7c5b918bc990326820d21",
-      "size_bytes": 4925,
+      "sha256": "55f38b72f5f1db47f0136d0ef09faf3ff8541c5499f4ca32af3062f7f468f79e",
+      "size_bytes": 4797,
       "is_external": false
     },
     "docs/research_paper/latex/macros.tex": {
-      "sha256": "0d6c64a965f2b04e8c923c96ee8a3a45f0072d94ad6b895db4701138ab9992bc",
-      "size_bytes": 1091,
+      "sha256": "2e4c144b80980f79d1e929cd3611a88141c75cd3ee93a12aca6ff410dd4b5c97",
+      "size_bytes": 1068,
       "is_external": false
     },
     "docs/research_paper/macros.tex": {
-      "sha256": "0d6c64a965f2b04e8c923c96ee8a3a45f0072d94ad6b895db4701138ab9992bc",
-      "size_bytes": 1091,
+      "sha256": "2e4c144b80980f79d1e929cd3611a88141c75cd3ee93a12aca6ff410dd4b5c97",
+      "size_bytes": 1068,
       "is_external": false
     },
     "docs/research_paper/PAPER_DRAFT.md": {
-      "sha256": "7531ca6dfcdad63537186095e50b946fa1cf3b0aae1411fdaa03222f6a66f295",
-      "size_bytes": 31496,
+      "sha256": "0263e3e3d20cc8192111945f561d93a25586ef289a2f1f282649ed2087db929f",
+      "size_bytes": 32427,
       "is_external": false
     },
     "docs/research_paper/PAPER_READINESS_AUDIT.md": {
-      "sha256": "b4ba9a8fc62f184ebf24d5b1f1e715f16664c2d78704ee6664b5ea520b57fb13",
-      "size_bytes": 11096,
+      "sha256": "b354a58f6ee09ce7e7bb88970e5d1f333a64043427f5ca85ac3c438b7313dd8c",
+      "size_bytes": 10977,
       "is_external": false
     },
     "docs/research_paper/SEMANTIC_AUDIT.md": {
-      "sha256": "e65ef89aec1d233703db1741b2482f7f2762e0a499d437937e2806e678dbe744",
-      "size_bytes": 4666,
+      "sha256": "84a1ce8354e93d3c135860b610a8e6cb3a7a53c3a763f58f6160e8e1c48d4b60",
+      "size_bytes": 4546,
       "is_external": false
     },
     "docs/research_paper/figures/fig1_pipeline_architecture.pdf": {
@@ -190,8 +193,8 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig1_pipeline_architecture.svg": {
-      "sha256": "03a375f0268623bf776acffa5b33977982173dac47d9fb508272819a2651ad85",
-      "size_bytes": 71822,
+      "sha256": "2618ba11f776d03dfe767011b8124b4f0bca90431976d82cd645c4d867e21b99",
+      "size_bytes": 69226,
       "is_external": false
     },
     "docs/research_paper/figures/fig2_phase_accuracy_progression.pdf": {
@@ -205,8 +208,8 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig2_phase_accuracy_progression.svg": {
-      "sha256": "97607704a6466c508bbb15e8d6f408e15b3d91b67add5527511089f33aa673b7",
-      "size_bytes": 66514,
+      "sha256": "4611b888cdca071e682b85bf539ac7d051dcf5e269207f799c02915738059df5",
+      "size_bytes": 64154,
       "is_external": false
     },
     "docs/research_paper/figures/fig3_pareto_frontier.pdf": {
@@ -220,8 +223,8 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig3_pareto_frontier.svg": {
-      "sha256": "66024b2802e310dcfb366e82321a6743829a6ecb2973288c397892901e996f03",
-      "size_bytes": 95809,
+      "sha256": "ea548137841d0d3eac5bcbf8f5cd8ebfd46c53238f4d92bfb9eb5847fb25bc44",
+      "size_bytes": 92605,
       "is_external": false
     },
     "docs/research_paper/figures/fig4_repair_dynamics.pdf": {
@@ -235,8 +238,8 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig4_repair_dynamics.svg": {
-      "sha256": "ee1b2189277bd0ad2e68fd8a3fe6bd3c38b297c4a56458f754f479e37d661e60",
-      "size_bytes": 80067,
+      "sha256": "792d42d2774a63666c71e6cd9a7a59573c61bec2bb750b3a17a37ccc695dabc4",
+      "size_bytes": 77561,
       "is_external": false
     },
     "docs/research_paper/figures/fig5_domain_difficulty_heatmap.pdf": {
@@ -250,8 +253,8 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig5_domain_difficulty_heatmap.svg": {
-      "sha256": "f225091037c1ff9bfbe98f6aa2d46f3cee5d8f0947e8e9f1bdafbb238ee4962d",
-      "size_bytes": 84956,
+      "sha256": "44c6008a0d71559a6eb354a4972911c7355ed0d6428164417df2f26585e09ae9",
+      "size_bytes": 82349,
       "is_external": false
     },
     "docs/research_paper/figures/fig6_robustness_degradation.pdf": {
@@ -265,8 +268,8 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig6_robustness_degradation.svg": {
-      "sha256": "de64060bb01c72d1faffcb2f239247c6d64653b2a2b86ce9d132da2740534206",
-      "size_bytes": 50697,
+      "sha256": "2320f245cc872ed34830f2f09afc6e7bf2b2fdc6ba8579e9cb8126cd1eb132b3",
+      "size_bytes": 48951,
       "is_external": false
     },
     "docs/research_paper/figures/fig7_failure_taxonomy.pdf": {
@@ -280,33 +283,33 @@
       "is_external": false
     },
     "docs/research_paper/figures/fig7_failure_taxonomy.svg": {
-      "sha256": "a23a2b2265ada346923a22d7996e363c07df8849d5967d088e8ed066c260712e",
-      "size_bytes": 69959,
+      "sha256": "58698492706efa3814a83b6d82b991b7dd810e11cf8d16cbd645dd424813eff1",
+      "size_bytes": 67642,
       "is_external": false
     },
     "docs/research_paper/tables/tab_domain_breakdown.tex": {
-      "sha256": "83446ca4575436b2cfa82ff72c4882400005ba8c97cd6518775a83c9de36bd7f",
-      "size_bytes": 1179,
+      "sha256": "28d742833ef8fe4e5d2e101c45940974feb1aa93e7871a8de834dd18d2b7d0f4",
+      "size_bytes": 1158,
       "is_external": false
     },
     "docs/research_paper/tables/tab_headline_500.tex": {
-      "sha256": "8ca170de52b4e0f974f6c69ac69bd73bcdc6330a15252dfb31de03319491731b",
-      "size_bytes": 570,
+      "sha256": "a45c69b8465ebebd3a2498d882b342849e3cbd22192961733fa6ba18e86925f2",
+      "size_bytes": 552,
       "is_external": false
     },
     "docs/research_paper/tables/tab_phase_progression.tex": {
-      "sha256": "9de3c07557ad4b0cd4cb6843357c97ac5f5c902dccfe641c5d7de30c4ba0ad03",
-      "size_bytes": 938,
+      "sha256": "4a0ac0b6b47a30a38b25dd213279a29e7c7a0dc5a9e4aee3e100d7bf77fc6ade",
+      "size_bytes": 920,
       "is_external": false
     },
     "docs/research_paper/tables/tab_repair_audit.tex": {
-      "sha256": "e95964b3a22700ee765735a980674355d268f226b8d42a193b87c921dcb3d2cb",
-      "size_bytes": 804,
+      "sha256": "8aebd682847e300b50fe8edb7be4a94bb674d665baaa3d81d42679fb070eda67",
+      "size_bytes": 784,
       "is_external": false
     },
     "docs/research_paper/tables/tab_robustness.tex": {
-      "sha256": "56717bb3acab3f16874de9ce4c746725b3af306c002fa9a7ebc79100e57bfa1e",
-      "size_bytes": 644,
+      "sha256": "60c6452e1263884cfe4fa94e0560c4c75a5ccce110e0cac4245d641570a3ef61",
+      "size_bytes": 628,
       "is_external": false
     },
     "docs/research_paper/paper.pdf": {
@@ -315,58 +318,88 @@
       "is_external": false
     },
     "results/phase10/live_500_benchmark_run/benchmark_report.md": {
-      "sha256": "e6c1b4a5c5cab087ee94f4b23e124790004e125e5fa8ea0ff25c51708a368359",
-      "size_bytes": 942,
+      "sha256": "672976be2a7fc5b2be309e03042129c9dafb49ce50c51b68fc6618313c63fc00",
+      "size_bytes": 915,
       "is_external": false
     },
     "results/phase10/robustness_simulation_report.json": {
-      "sha256": "f719a4d628b54f0ab9891835abcd9339c7139428b75eb00b32ce301d6f04b522",
-      "size_bytes": 11106,
+      "sha256": "e76d8031f9483674d2e5a5ddeb5ecba632e7939f8ecba52afe38b8f961f306da",
+      "size_bytes": 10743,
       "is_external": false
     },
     "tests/evaluation/run_spider_eval.py": {
-      "sha256": "4dc7e2b78c19027631f18742ec670ac1553d4726b5f5efcee2352b29b4b76982",
-      "size_bytes": 9509,
+      "sha256": "7e645b85c7100e89cc53095165b496abf93daca755ae375d3286b55e428d2a22",
+      "size_bytes": 11077,
       "is_external": false
     },
     "results/spider/checkpoint.json": {
-      "sha256": "80f522fcc8984ea0f1aa9ef1ea375e1231453d33fa23d3b114e53fbdae7eb22f",
-      "size_bytes": 25695,
+      "sha256": "eb8541bdde77b6fc595bd58f3847244307729052db994cfe4cf657693404e3bb",
+      "size_bytes": 25094,
       "is_external": false
     },
     "results/spider/summary.json": {
-      "sha256": "698db227266ff0d288cf3905b38a2e60eccb14194e95d41ce903019dd3a4e358",
-      "size_bytes": 2148,
+      "sha256": "b53ac1319ebc3a240357e55226abad46df0d6346b553e12deb88ee4a54d2a1c0",
+      "size_bytes": 2033,
       "is_external": false
     },
     "REPRODUCIBILITY.md": {
-      "sha256": "dc77584eacfedd781c91acf6024b2ea506a43cf74444559a93d6687c449d32a5",
-      "size_bytes": 3603,
+      "sha256": "3f948928d59eae509ab68ca3a807d52230be000fea678410f99fd796f24ac472",
+      "size_bytes": 6270,
       "is_external": false
     },
     "LICENSE": {
-      "sha256": "35a092a5d5d632cfbeadfcea36ee05eb489cfd1c3ae79248b0b2d0980f728909",
-      "size_bytes": 1458,
+      "sha256": "ab390bfff7f81710b3aa6f8819cd44e03bf47b61f425d6000b72021e7206f460",
+      "size_bytes": 1429,
       "is_external": false
     },
     "CITATION.cff": {
-      "sha256": "1ce84b6aa730377e06e60dd610310cb26ac6a892c4525585980a7763b0e4694c",
-      "size_bytes": 663,
+      "sha256": "5c76d0ecb258078c6d301241b7e6b4f648bf44c5bae7fff77f985c65f0d57577",
+      "size_bytes": 644,
       "is_external": false
     },
     "CONTRIBUTING.md": {
-      "sha256": "09270da0d3711b663cee8d875427f577e57c75bce1ce3cf34f14fb4b67dc4810",
-      "size_bytes": 1465,
+      "sha256": "c5b84cf1699be169247c8add6fea200f948241975967d16336c0fa3aa7b46b9d",
+      "size_bytes": 1431,
       "is_external": false
     },
     "README.md": {
-      "sha256": "8ad2d9b0df40aeea2f51d6258006ce9dd894f1e824dffe65ab20f34cd459aea6",
-      "size_bytes": 8870,
+      "sha256": "09f32e7e6948d5768400990a20806da8ffdd9447c7dbaa75e111c00d7229d27f",
+      "size_bytes": 9860,
       "is_external": false
     },
     "pyproject.toml": {
-      "sha256": "89109a21c31652d0a62796a56fb4ad174ee5363445d4a6b61dcf382e639acb42",
-      "size_bytes": 903,
+      "sha256": "3c9105b9a0cdc36ba915823b7596b7925fd75a72359e950999d3ce66e82f67ad",
+      "size_bytes": 863,
+      "is_external": false
+    },
+    ".github/workflows/ci.yml": {
+      "sha256": "0fe546e9bce29eb8ff867cd1ece92833970416e5f6d902a1cac158c001bc282f",
+      "size_bytes": 1014,
+      "is_external": false
+    },
+    "tests/evaluation/generate_manifest.py": {
+      "sha256": "63e6bd3e3cd8af8210eee0d51c794f7aa6e97d9904e92339e319476fbec97164",
+      "size_bytes": 8275,
+      "is_external": false
+    },
+    "tests/evaluation/verify_manifest.py": {
+      "sha256": "1b6b819cc21574ac24b3fcc356d9ddf24c31eaef4c0877abb071235109e93ce8",
+      "size_bytes": 2326,
+      "is_external": false
+    },
+    "tests/evaluation/freeze_publication_artifacts.py": {
+      "sha256": "71cf6390776484f66ed04f6bcd9fc1141d8c2a02cd2d61d6463ef81278f72fba",
+      "size_bytes": 183,
+      "is_external": false
+    },
+    "tests/unit/test_artifact_manifest.py": {
+      "sha256": "7e033fb9927690c5001fe6c194fe6e1145bc5134c0ffb600afd9e9f51f79f157",
+      "size_bytes": 1514,
+      "is_external": false
+    },
+    "tests/unit/test_spider_eval_provenance.py": {
+      "sha256": "8b9d7c342dc199c1520cadc34256bff235d780c9963cdb75ac5d063663362460",
+      "size_bytes": 2243,
       "is_external": false
     }
   },

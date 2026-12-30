@@ -160,6 +160,10 @@ python tests/evaluation/validate_500_dataset.py
 ```bash
 python tests/evaluation/run_spider_eval.py --sample-size 50 --concurrency 3
 ```
+Spider output records tag the known deterministic safe-SQL fallback separately.
+Other pipeline output is marked unverified, not confirmed model inference, because
+the harness does not currently record provider-call telemetry. Result comparison
+retains positional output values, including duplicate SQL column aliases.
 
 ### 5. Compile Publication Manuscript
 ```bash

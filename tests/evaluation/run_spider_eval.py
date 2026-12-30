@@ -27,13 +27,14 @@ load_dotenv()
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
+from agent_platform.analytics.agents import SAFE_FALLBACK_SQL
 from agent_platform.analytics.service import AnalyticsAgentService
 from agent_platform.experiments.compare_results import compare_results
 from agent_platform.llms.client import get_llm_client
 
 logger = logging.getLogger(__name__)
 
-def execute_sql_in_db(sql: str, db_path: Path) -> dict[str, Any]:
+def execute_sql_in_db(sql: str, db_path: Path | str) -> dict[str, Any]:
     if not sql or not sql.strip():
         return {"success": False, "error": "empty sql", "rows": [], "row_count": 0}
     conn = sqlite3.connect(db_path)
@@ -41,7 +42,10 @@ def execute_sql_in_db(sql: str, db_path: Path) -> dict[str, Any]:
         cursor = conn.execute(sql)
         cols = [d[0] for d in cursor.description] if cursor.description else []
         rows = cursor.fetchall()
-        values = [{c: (round(v, 4) if isinstance(v, float) else v) for c, v in zip(cols, row)} for row in rows]
+        values = [
+            tuple(round(value, 4) if isinstance(value, float) else value for value in row)
+            for row in rows
+        ]
         return {"success": True, "rows": values, "row_count": len(values), "columns": cols}
     except Exception as exc:
         return {"success": False, "error": str(exc), "rows": [], "row_count": 0}
@@ -53,6 +57,30 @@ SPIDER_DIR = ROOT / "data" / "spider"
 SPIDER_DEV_FILE = SPIDER_DIR / "validation.json"
 SPIDER_DB_DIR = SPIDER_DIR / "database"
 RESULTS_DIR = ROOT / "results" / "spider"
+
+
+def classify_generation_source(sql: str | None) -> str:
+    """Tag known safe fallbacks without claiming unverified output is model inference."""
+    if not sql or not sql.strip():
+        return "no_sql"
+
+    def normalize(statement: str) -> str:
+        return re.sub(r"\s+", " ", statement.strip().rstrip(";").strip()).casefold()
+
+    if normalize(sql) == normalize(SAFE_FALLBACK_SQL):
+        return "safe_deterministic_fallback"
+    return "agent_pipeline_output_unverified"
+
+
+def count_generation_sources(records: list[dict[str, Any]]) -> Counter[str]:
+    """Classify legacy checkpoint SQL while preserving explicitly recorded provenance."""
+    counts: Counter[str] = Counter()
+    for record in records:
+        source = record.get("generation_source")
+        if source is None:
+            source = classify_generation_source(record.get("generated_sql"))
+        counts[source] += 1
+    return counts
 
 
 def load_spider_dataset(sample_size: int | None = None, seed: int = 42) -> list[dict[str, Any]]:
@@ -116,6 +144,7 @@ async def run_spider_item(
             "exact_match": False,
             "error": f"Database file not found: {db_path}",
             "latency_seconds": 0.0,
+            "generation_source": "no_sql",
         }
 
     if db_id not in service_cache:
@@ -155,6 +184,7 @@ async def run_spider_item(
             "exact_match": exact_match,
             "error": err_msg,
             "latency_seconds": elapsed,
+            "generation_source": classify_generation_source(gen_sql),
         }
     except Exception as exc:
         elapsed = round(time.perf_counter() - start_time, 2)
@@ -169,6 +199,7 @@ async def run_spider_item(
             "exact_match": False,
             "error": str(exc),
             "latency_seconds": elapsed,
+            "generation_source": "no_sql",
         }
 
 
@@ -220,6 +251,7 @@ async def main():
     n_exact = sum(1 for r in completed_records if r["exact_match"])
     n_exec = sum(1 for r in completed_records if r["execution_success"])
     latencies = [r["latency_seconds"] for r in completed_records]
+    generation_source_counts = count_generation_sources(completed_records)
 
     per_db = defaultdict(lambda: {"total": 0, "equiv": 0, "exec": 0})
     for r in completed_records:
@@ -241,6 +273,11 @@ async def main():
         "exact_rate": round(n_exact / n_total, 4) if n_total > 0 else 0.0,
         "execution_successes": n_exec,
         "execution_success_rate": round(n_exec / n_total, 4) if n_total > 0 else 0.0,
+        "generation_source_counts": dict(generation_source_counts),
+        "inference_provenance_note": (
+            "Only the known safe deterministic SQL fallback is identified; other agent-pipeline "
+            "outputs are not proof of provider inference because model-call telemetry is unavailable."
+        ),
         "mean_latency_seconds": round(sum(latencies) / len(latencies), 2) if latencies else 0.0,
         "per_database_breakdown": dict(per_db),
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
